@@ -1,0 +1,22 @@
+# Logs
+logs
+*.log
+
+# Node (root + nested app)
+node_modules
+technician-scheduling-ui/node_modules
+
+# Build outputs
+dist
+technician-scheduling-ui/dist
+
+# Env
+*.local
+.env
+
+# OS
+.DS_Store
+
+# Editor
+.vscode
+.idea
