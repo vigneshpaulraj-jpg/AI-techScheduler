@@ -7,13 +7,22 @@ import type {
   AuditEntry,
   TechnicianStatus,
 } from '../types';
-import {
-  technicians as initialTechnicians,
-  jobs as initialJobs,
-  assignments as initialAssignments,
-  leaves as initialLeaves,
-} from '../data';
 import { isDateInRange } from '../utils/dateUtils';
+
+/**
+ * MIGRATION NOTE:
+ * The store no longer initializes from mock data.
+ * Data is hydrated from the API via useServerDataSync (DataSyncProvider).
+ * Mock data files in src/data/ are preserved as reference/fallback.
+ *
+ * Zustand now owns ONLY:
+ * - UI state (filters, modals, selections, view mode)
+ * - Transient write state (optimistic adds from mutations)
+ * - Audit log
+ *
+ * Server state (technicians, jobs, assignments, leaves) is owned by
+ * React Query and synced into the store by useServerDataSync.
+ */
 
 interface ScheduleStore {
   // Data state
@@ -61,11 +70,11 @@ interface ScheduleStore {
 }
 
 export const useScheduleStore = create<ScheduleStore>((set) => ({
-  // Initialize data state with mock data
-  technicians: initialTechnicians,
-  jobs: initialJobs,
-  assignments: initialAssignments,
-  leaves: initialLeaves,
+  // Initialize data state as empty — hydrated by DataSyncProvider via useServerDataSync
+  technicians: [],
+  jobs: [],
+  assignments: [],
+  leaves: [],
   auditLog: [],
 
   // Initialize UI state with defaults

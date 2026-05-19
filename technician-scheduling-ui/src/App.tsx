@@ -8,23 +8,26 @@ import { LeaveModal } from './components/modals/LeaveModal';
 import { AddJobModal } from './components/modals/AddJobModal';
 import { ActivityLog } from './components/panels/ActivityLog';
 import { TechnicianDetailModal } from './components/modals/TechnicianDetailModal';
+import { DataSyncProvider } from './components/providers/DataSyncProvider';
 
 function App() {
   return (
-    <AppShell
-      filterBar={<FilterBar />}
-      ganttChart={<GanttChart />}
-      jobListPanel={<JobListPanel />}
-      overlays={
-        <>
-          <AssignmentModal />
-          <LeaveModal />
-          <AddJobModal />
-          <ActivityLog />
-          <TechnicianDetailModal />
-        </>
-      }
-    />
+    <DataSyncProvider>
+      <AppShell
+        filterBar={<FilterBar />}
+        ganttChart={<GanttChart />}
+        jobListPanel={<JobListPanel />}
+        overlays={
+          <>
+            <AssignmentModal />
+            <LeaveModal />
+            <AddJobModal />
+            <ActivityLog />
+            <TechnicianDetailModal />
+          </>
+        }
+      />
+    </DataSyncProvider>
   );
 }
 
